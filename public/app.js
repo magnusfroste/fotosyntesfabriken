@@ -532,9 +532,9 @@
     S.plac[id] = valt;
     S.valt = null;
     S.startad = true;
-    kottensEvent("hint");
     var ut = utvardera(S.plac, S.niva);
     if (ut.fel.length && ut.fel[0].del === valt) {
+      kottensEvent("hint");
       /* fel sak – sätt tillbaka den i brickan, rita först och förklara sedan
          (ritaTavla skriver annars sin egen sammanfattning över förklaringen) */
       S.plac[id] = null;
@@ -563,7 +563,6 @@
     ljudTand();
     ritaHud();
     ritaTavla();
-    kottensEvent("level", S.niva);
     tala(p.n === 4 ? "Cellandningen går. Socker och syre blir koldioxid, vatten och energi." : "Fotosyntesen går. Socker och syre bildas.");
 
     setTimeout(function () {
@@ -577,7 +576,7 @@
       $("rutaKnapp").textContent = sista ? "Spela igen" : "Nästa nivå";
       $("ruta").hidden = false;
       $("rutaKnapp").focus();
-      kottensEvent("round_done", Math.round(100 * S.stjarnor / NIVAA.length));
+      kottensEvent("round_done", 100);
     }, 1100);
   }
 
@@ -593,6 +592,8 @@
     ritaHud();
     ritaBricka();
     ritaTavla();
+    kottensEvent("round_start");
+    kottensEvent("level", S.niva);
     setTimeout(function () { tala(nivaData(S.niva).mal); }, 260);
   }
 
@@ -622,13 +623,12 @@
       $("startskarm").hidden = true;
       $("spelet").hidden = false;
       document.body.classList.add("spelar");
-      kottensEvent("round_start");
       startaNiva(1);
     });
 
     $("rutaKnapp").addEventListener("click", function () {
       var sista = S.niva >= NIVAA.length;
-      if (sista) { S.stjarnor = 0; kottensEvent("round_start"); startaNiva(1); }
+      if (sista) { S.stjarnor = 0; startaNiva(1); }
       else startaNiva(S.niva + 1);
     });
 
