@@ -266,7 +266,7 @@
       g.appendChild(el("circle", { cx: 0, cy: 0, r: 28, fill: "#ffd75e", stroke: "#e8a33d", "stroke-width": 4 }));
     } else if (typ === "socker") {
       g.appendChild(el("path", { d: "M -26 -8 L 0 -22 L 26 -8 L 26 18 L 0 32 L -26 18 Z", fill: "#fffdf7", stroke: "#b9a077", "stroke-width": 4 }));
-      g.appendChild(txt("socker", { x: 0, y: 6, "text-anchor": "middle", "font-size": 15, "font-weight": 700, fill: "#6b5b47" }));
+      g.appendChild(txt("socker", { x: 0, y: 10, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: "#6b5b47" }));
     } else if (typ === "syre") {
       g.appendChild(el("circle", { cx: 0, cy: 0, r: 32, fill: "#cfe8f7", stroke: "#5aa7d6", "stroke-width": 4 }));
       g.appendChild(el("circle", { cx: -10, cy: -12, r: 7, fill: "#fff", opacity: .8 }));
@@ -275,8 +275,12 @@
       g.appendChild(el("path", { d: "M 6 -38 L -20 4 L -2 4 L -8 38 L 22 -6 L 4 -6 Z", fill: "#e8a33d", stroke: "#a8641c", "stroke-width": 4, "stroke-linejoin": "round" }));
     } else if (typ === "jord") {
       g.appendChild(el("path", { d: "M -40 26 Q -30 -10 -6 -6 Q 6 -26 26 -6 Q 44 -4 40 26 Z", fill: "#8b6a44", stroke: "#5f4527", "stroke-width": 4 }));
-      g.appendChild(el("circle", { cx: -16, cy: 12, r: 4, fill: "#5f4527" }));
-      g.appendChild(el("circle", { cx: 12, cy: 16, r: 3, fill: "#5f4527" }));
+      g.appendChild(el("circle", { cx: -24, cy: 16, r: 4, fill: "#5f4527" }));
+      g.appendChild(el("circle", { cx: -8, cy: 8, r: 3, fill: "#5f4527" }));
+      g.appendChild(el("circle", { cx: 10, cy: 16, r: 4, fill: "#5f4527" }));
+      g.appendChild(el("circle", { cx: 26, cy: 10, r: 3, fill: "#5f4527" }));
+      g.appendChild(el("path", { d: "M 6 -8 Q 6 -22 4 -30", fill: "none", stroke: "#3f8f5a", "stroke-width": 4, "stroke-linecap": "round" }));
+      g.appendChild(el("path", { d: "M 5 -22 Q -10 -34 -16 -22 Q -4 -16 5 -22 Z M 5 -26 Q 18 -40 24 -28 Q 14 -20 5 -26 Z", fill: "#5bb072" }));
     } else if (typ === "morker") {
       g.appendChild(el("circle", { cx: 0, cy: 0, r: 30, fill: "#3f4a56" }));
       g.appendChild(el("circle", { cx: 12, cy: -8, r: 24, fill: PAPER }));
