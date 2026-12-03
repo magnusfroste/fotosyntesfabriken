@@ -288,44 +288,6 @@
     return g;
   }
 
-  /* Kotten: en liten kotte med stora ögon. Fem uttryck. */
-  function ritaKotten(uttryck, x, y, s) {
-    s = s || 1;
-    var g = el("g", { transform: "translate(" + x + " " + y + ") scale(" + s + ")" });
-    var armUpp = uttryck === "hejar" || uttryck === "firar";
-    var glad = uttryck === "firar" || uttryck === "hejar" || uttryck === "glad";
-    g.appendChild(el("ellipse", { cx: 0, cy: 6, rx: 34, ry: 40, fill: "#b07d4b" }));
-    for (var i = 0; i < 5; i++) {
-      var yy = -26 + i * 13;
-      g.appendChild(el("path", {
-        d: "M -30 " + yy + " Q 0 " + (yy - 12) + " 30 " + yy,
-        fill: "none", stroke: "#96673b", "stroke-width": 5, "stroke-linecap": "round"
-      }));
-    }
-    g.appendChild(el("line", { x1: -30, y1: 8, x2: armUpp ? -44 : -38, y2: armUpp ? -22 : 26, stroke: "#b07d4b", "stroke-width": 9, "stroke-linecap": "round" }));
-    g.appendChild(el("line", { x1: 30, y1: 8, x2: armUpp ? 44 : 38, y2: armUpp ? -22 : 26, stroke: "#b07d4b", "stroke-width": 9, "stroke-linecap": "round" }));
-    var e = uttryck === "funderar" ? 4 : 9;
-    g.appendChild(el("circle", { cx: -12, cy: -4, r: e + 5, fill: "#fff" }));
-    g.appendChild(el("circle", { cx: 12, cy: -4, r: e + 5, fill: "#fff" }));
-    g.appendChild(el("circle", { cx: -11, cy: -3, r: e - 3, fill: "#14181f" }));
-    g.appendChild(el("circle", { cx: 13, cy: -3, r: e - 3, fill: "#14181f" }));
-    g.appendChild(el("circle", { cx: -9, cy: -6, r: 2.4, fill: "#fff" }));
-    g.appendChild(el("circle", { cx: 15, cy: -6, r: 2.4, fill: "#fff" }));
-    if (uttryck === "funderar") {
-      g.appendChild(el("ellipse", { cx: 0, cy: 18, rx: 5, ry: 6, fill: "#7a4f2a" }));
-    } else if (glad) {
-      g.appendChild(el("path", { d: "M -11 14 Q 0 26 11 14", fill: "none", stroke: "#7a4f2a", "stroke-width": 4, "stroke-linecap": "round" }));
-    } else {
-      g.appendChild(el("path", { d: "M -9 17 Q 0 22 9 17", fill: "none", stroke: "#7a4f2a", "stroke-width": 4, "stroke-linecap": "round" }));
-    }
-    if (uttryck === "firar") {
-      g.appendChild(el("circle", { cx: -34, cy: -34, r: 5, fill: "#e8a33d" }));
-      g.appendChild(el("circle", { cx: 0, cy: -48, r: 4, fill: "#c4452f" }));
-      g.appendChild(el("circle", { cx: 34, cy: -30, r: 5, fill: "#2f7d5a" }));
-    }
-    return g;
-  }
-
   /* Del 2 slut. *//* ================================================================ *
    * 3. SPELET – tillstånd, tavla, tryck, ljud och tal                 *
    * ================================================================ */
@@ -461,9 +423,7 @@
       }
     }
 
-    var uttryck = S.klar ? "firar" : (resultat.fel.length ? "funderar" : "glad");
-    if (smal) lagerKotten.appendChild(ritaKotten(uttryck, 250, 618, 0.5));
-    else lagerKotten.appendChild(ritaKotten(uttryck, 500, 584, 0.68));
+    /* Åk 4–6: no Kotten in the game – only jublar.svg on the result screen */
 
     $("hjalp").textContent = S.klar ? resultat.text
       : (S.startad ? resultat.text : nivaData(S.niva).mal + " Tryck på en sak i brickan, sedan på en plats i bladet.");
@@ -572,7 +532,7 @@
     setTimeout(function () {
       var sista = S.niva >= NIVAA.length;
       $("rutaKotten").innerHTML = "";
-      $("rutaKotten").appendChild(ritaKotten("firar", 100, 105, 1.35));
+      $("rutaKotten").appendChild(el("image", { href: "kotten/jublar.svg", x: 0, y: 0, width: 200, height: 200 }));
       $("rutaTitel").textContent = sista ? "Alla fabriker klara!" : (p.n === 4 ? "Cellandningen går!" : "Fabriken går!");
       $("rutaText").textContent = p.forklaring +
         (sista ? " Du har klarat alla fyra nivåer och fått " + S.stjarnor + " av " + NIVAA.length + " stjärnor." : "");
